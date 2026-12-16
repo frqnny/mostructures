@@ -1,37 +1,28 @@
 package io.github.frqnny.mostructures.mixin;
 
 import io.github.frqnny.mostructures.init.Structures;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.structure.StructureStart;
-import net.minecraft.util.math.ChunkSectionPos;
-import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.gen.StructureAccessor;
-import net.minecraft.world.gen.feature.DefaultFeatureConfig;
-import net.minecraft.world.gen.feature.LakeFeature;
-import net.minecraft.world.gen.feature.util.FeatureContext;
-import net.minecraft.world.gen.structure.Structure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.LakeFeature;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@SuppressWarnings("unused")
 @Mixin(LakeFeature.class)
 public class LakeFeatureMixin {
-
-    @Inject(at = @At("HEAD"), method = "generate", cancellable = true)
-    private void mostructures_lakeFix(FeatureContext<DefaultFeatureConfig> context, CallbackInfoReturnable<Boolean> info) {
-        ChunkSectionPos chunkSectionPos = ChunkSectionPos.from(context.getOrigin());
-        Chunk chunk = context.getWorld().getChunk(context.getOrigin());
-
-        Registry<Structure> registry = context.getWorld().getRegistryManager().getOrThrow(RegistryKeys.STRUCTURE);
-        StructureAccessor structureAccessor = context.getWorld().toServerWorld().getStructureAccessor();
-
-        for (RegistryEntry<Structure> entry : registry.getOrThrow(Structures.NO_LAKES)) {
-            StructureStart startForFeature = structureAccessor.getStructureStart(chunkSectionPos, entry.value(), chunk);
-            if (startForFeature != null && startForFeature.hasChildren()) {
+    @Inject(at = @At("HEAD"), method = "place", cancellable = true)
+    private void mostructures_lakeFix(WorldGenLevel level, ChunkGenerator generator, RandomSource random,
+                                      BlockPos origin, CallbackInfoReturnable<Boolean> info) {
+        var chunk = level.getChunk(origin);
+        var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+        var manager = level.getLevel().structureManager();
+        for (var entry : registry.getOrThrow(Structures.NO_LAKES)) {
+            var start = manager.getStartForStructure(entry.value(), chunk);
+            if (start != null && start.isValid()) {
                 info.setReturnValue(false);
                 return;
             }

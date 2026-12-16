@@ -7,7 +7,7 @@ import io.github.frqnny.mostructures.config.MoStructuresConfig;
 import io.github.frqnny.mostructures.init.ProcessorTypes;
 import io.github.frqnny.mostructures.init.Structures;
 import io.github.frqnny.omegaconfig.OmegaConfig;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,6 +24,6 @@ public final class MoStructures {
     }
 
     public static Identifier id(String name) {
-        return Identifier.of(MOD_ID, name);
+        return Identifier.fromNamespaceAndPath(MOD_ID, name);
     }
 }

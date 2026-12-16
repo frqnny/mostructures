@@ -1,7 +1,6 @@
 plugins {
-    id 'dev.architectury.loom' version '1.10-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.4-SNAPSHOT'
-    id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
+    id 'dev.architectury.loom-no-remap' version '1.17-SNAPSHOT' apply false
+    id 'architectury-plugin' version '3.5-SNAPSHOT'
     id 'co.uzzu.dotenv.gradle' version "4.0.0"
 }
 
@@ -15,7 +14,7 @@ allprojects {
 }
 
 subprojects {
-    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'dev.architectury.loom-no-remap'
     apply plugin: 'architectury-plugin'
 
     base {
@@ -23,32 +22,38 @@ subprojects {
     }
 
     repositories {
-        maven {
-            name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/frqnny/omega-config-architectury"
-            credentials {
-                username = env.gpruser.value ?: System.getenv("USERNAME")
-                password = env.gprkey.value ?: System.getenv("TOKEN")
+        if (rootProject.hasProperty('omegaConfigDir')) {
+            exclusiveContent {
+                forRepository {
+                    flatDir { dirs rootProject.file(rootProject.omegaConfigDir + '/' + project.name + '/build/libs') }
+                }
+                filter { includeGroup 'io.github.frqnny' }
+            }
+        } else {
+            maven {
+                content { includeGroup 'io.github.frqnny' }
+                name = "GitHubPackages"
+                url = "https://maven.pkg.github.com/frqnny/omega-config-architectury"
+                credentials {
+                    username = env.gpruser.value ?: System.getenv("USERNAME")
+                    password = env.gprkey.value ?: System.getenv("TOKEN")
+                }
             }
         }
     }
 
     dependencies {
         minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.layered {
-            it.mappings("net.fabricmc:yarn:$rootProject.yarn_mappings:v2")
-            it.mappings("dev.architectury:yarn-mappings-patch-neoforge:$rootProject.yarn_mappings_patch_neoforge_version")
-        }
     }
 
     java {
         withSourcesJar()
 
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.release = 21
+        it.options.release = 25
     }
 }

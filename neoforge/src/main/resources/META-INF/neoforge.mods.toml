@@ -9,33 +9,33 @@ version = "${version}"
 displayName = "Mo' Structures"
 authors = "Frqnny"
 description = "Discover exciting structures with fun mini-dungeons and integrated lore!"
-logoFile = "assets/mostructures/mostructures.png"
+iconFile = "assets/mostructures/mostructures.png"
 
 [[dependencies.mostructures]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.8.29,)"
+versionRange = "[26.3.0.103,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.mostructures]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.8,)"
+versionRange = "[26.3,26.4)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.mostructures]]
 modId = "architectury"
 type = "required"
-versionRange = "[17.0.8,)"
+versionRange = "[22.1.7,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.mostructures]]
 modId = "omegaconfig"
 type = "required"
-versionRange = "[1.5.3,)"
+versionRange = "[1.5.4,)"
 ordering = "AFTER"
 side = "BOTH"
 

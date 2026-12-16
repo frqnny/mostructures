@@ -20,9 +20,12 @@
     ]
   },
   "depends": {
-    "minecraft": ">=1.21.7",
-    "architectury": ">=16.1.4",
-    "omegaconfig": ">=1.5.3"
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabricloader": ">=0.19.5",
+    "fabric-api": ">=0.160.5",
+    "architectury": ">=22.1.7",
+    "omegaconfig": ">=1.5.4"
   },
   "mixins": [
     "mostructures.mixins.json"
