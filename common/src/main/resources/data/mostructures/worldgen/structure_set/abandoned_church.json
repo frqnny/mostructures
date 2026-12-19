@@ -29,7 +29,9 @@
       "minecraft:woodland_mansions",
       "mostructures:villager_market",
       "mostructures:villager_tower",
-      "mostructures:tavern"
+      "mostructures:tavern",
+      "mostructures:pillager_factory",
+      "mostructures:air_balloon"
     ],
     "spacing": 26,
     "separation": 14,

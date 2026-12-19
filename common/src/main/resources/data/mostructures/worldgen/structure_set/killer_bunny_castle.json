@@ -16,9 +16,7 @@
       "mostructures:jungle_pyramid",
       "mostructures:lighthouse",
       "mostructures:pillager_mines",
-      "mostructures:moai",
-      "mostructures:pillager_factory",
-      "mostructures:villager_tower"
+      "mostructures:moai"
     ],
     "spacing": 30,
     "separation": 22,

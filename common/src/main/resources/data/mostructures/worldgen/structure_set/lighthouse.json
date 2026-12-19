@@ -19,7 +19,8 @@
       "mostructures:pillager_factory",
       "mostructures:tavern",
       "mostructures:villager_market",
-      "mostructures:villager_tower"
+      "mostructures:villager_tower",
+      "mostructures:the_castle_in_the_sky"
     ],
     "spacing": 24,
     "separation": 14,

@@ -18,7 +18,8 @@
       "mostructures:barn_house",
       "mostructures:villager_market",
       "mostructures:villager_tower",
-      "minecraft:woodland_mansions"
+      "minecraft:woodland_mansions",
+      "mostructures:pillager_mines"
     ],
     "spacing": 30,
     "separation": 13,

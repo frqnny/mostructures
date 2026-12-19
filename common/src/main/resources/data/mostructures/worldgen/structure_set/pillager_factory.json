@@ -13,9 +13,9 @@
       "mostructures:ice_tower",
       "mostructures:barn_house",
       "mostructures:killer_bunny_castle",
-      "mostructures:lighthouse",
       "mostructures:moai",
-      "mostructures:pillager_mines"
+      "mostructures:pillager_mines",
+      "mostructures:air_balloon"
     ],
     "spacing": 30,
     "separation": 14,

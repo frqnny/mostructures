@@ -13,7 +13,11 @@
       "mostructures:ice_tower",
       "mostructures:barn_house",
       "mostructures:lighthouse",
-      "mostructures:moai"
+      "mostructures:moai",
+      "mostructures:villager_market",
+      "mostructures:villager_tower",
+      "mostructures:abandoned_church",
+      "mostructures:air_balloon"
     ],
     "spacing": 40,
     "separation": 27,
